@@ -10,6 +10,12 @@ import (
 	"github.com/tusharsadhwani/instachat/models"
 )
 
+// Chat is what the API will use to represent DBChat
+type Chat struct {
+	Chatid int    `json:"id"`
+	Name   string `json:"name"`
+}
+
 // GetChats gets all chats
 func GetChats(c *fiber.Ctx) error {
 	db := database.GetDB()
@@ -31,7 +37,7 @@ func GetChatByID(c *fiber.Ctx) error {
 	}
 
 	var chat Chat
-	res := db.Model(&models.DBChat{}).Where(&models.DBChat{Chatid: id}).First(&chat)
+	res := db.Where(&models.DBChat{Chatid: id}).First(&chat)
 	if res.Error != nil {
 		return c.Status(404).SendString(fmt.Sprintf("No Chat found with id: %v", id))
 	}
